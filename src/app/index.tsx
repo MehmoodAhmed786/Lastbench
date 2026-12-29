@@ -1,98 +1,86 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from "react";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
+import { Button, StyleSheet, Text, TextInput, View } from "react-native";
 export default function HomeScreen() {
+  const [likes, setLikes] = useState(0);
+  const [comments, setComments] = useState("");
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <View style={styles.container}>
+      <Text style={styles.title}>Welcome to Lastbench</Text>
+      <Text style={styles.subtitle}>
+        Your campus your community
+        </Text>
+      <Text style={styles.subtitle}>
+        Built for students by students
+      </Text>
+      
+    <Button 
+    title="reset"
+    onPress={() => setLikes(0)}
+    />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+    <View style={styles.card}>
+      <Text style={styles.username}>Username</Text>
+      <Text style={styles.post}>Anyone going to campus tomorrow?</Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <Text style={styles.likecount}> Likes: {likes} </Text>
+      <Button
+      title={likes === 0 ? "like" : "unlike"}
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      onPress={() => setLikes(likes === 0 ? 1 : 0)}
+      />
+      <TextInput
+      
+      placeholder="Write a comment..."
+      value={comments}
+      onChangeText={setComments}
+      />
+      <Button
+      title="Post comment"
+      onPress={() =>{ console.log("Comment posted:", comments);
+        setComments("");}
+      }
+      />
+      </View>
+      
+    </View>
+    
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#918a8a",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
+
   title: {
-    textAlign: 'center',
+    fontSize: 28,
+    fontWeight: "bold",
   },
-  code: {
-    textTransform: 'uppercase',
+  subtitle: {
+    fontSize: 16,
+    color: "black",
+    marginTop: 10,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  card:{
+    backgroundColor: "#fff",
+    padding: 20,
+    borderRadius: 15,
   },
+  username: {
+  fontSize: 18,
+  fontWeight: "bold",
+},
+
+post: {
+  fontSize: 16,
+  marginTop: 10,
+},
+likecount: {
+  fontSize: 16,
+  marginTop: 12,
+},
 });
